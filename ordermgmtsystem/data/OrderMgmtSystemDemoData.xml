@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entity-facade-xml type="demo">
+    <!-- Contact Mechanism -->
+    <ordermgmtsystem.ContactMech contactMechId="CM_1" infoString="123 Main St, Springfield" contactMechTypeEnumId="CMT_POSTAL"/>
+    <ordermgmtsystem.ContactMech contactMechId="CM_2" infoString="user@example.com" contactMechTypeEnumId="CMT_EMAIL"/>
+
+    <!-- Order Header -->
+    <ordermgmtsystem.OrderHeader orderId="ORD_1001" orderName="Weekly Groceries" orderDate="2024-06-01 10:00:00" entryDate="2024-06-01 10:05:00" statusId="ORDER_APPROVED" currencyUomId="USD"/>
+    <ordermgmtsystem.OrderHeader orderId="ORD_1002" orderName="Electronics Purchase" orderDate="2024-06-15 14:30:00" entryDate="2024-06-15 14:35:00" statusId="ORDER_COMPLETED" currencyUomId="USD"/>
+
+    <!-- Order Items -->
+    <ordermgmtsystem.OrderItem orderId="ORD_1001" orderItemSeqId="01" productId="PROD_APPLE" quantity="5" unitAmount="1.20" itemDescription="Fresh Apples"/>
+    <ordermgmtsystem.OrderItem orderId="ORD_1001" orderItemSeqId="02" productId="PROD_MILK" quantity="2" unitAmount="3.50" itemDescription="Whole Milk"/>
+    
+    <ordermgmtsystem.OrderItem orderId="ORD_1002" orderItemSeqId="01" productId="PROD_1" quantity="1" unitAmount="999.00" itemDescription="Smartphone X"/>
+    <ordermgmtsystem.OrderItem orderId="ORD_1002" orderItemSeqId="02" productId="PROD_CASE" quantity="1" unitAmount="25.00" itemDescription="Phone Case"/>
+
+    <!-- Order Contact Mech -->
+    <ordermgmtsystem.OrderContactMech orderId="ORD_1001" contactMechPurposeEnumId="SHIPPING_LOC" contactMechId="CM_1"/>
+    <ordermgmtsystem.OrderContactMech orderId="ORD_1001" contactMechPurposeEnumId="ORDER_EMAIL" contactMechId="CM_2"/>
+    <ordermgmtsystem.OrderContactMech orderId="ORD_1002" contactMechPurposeEnumId="SHIPPING_LOC" contactMechId="CM_1"/>
+
+    <!-- Order Statuses -->
+    <ordermgmtsystem.OrderStatus orderStatusId="OS_1" orderId="ORD_1001" statusEnumId="ORDER_CREATED" statusDate="2024-06-01 10:00:00"/>
+    <ordermgmtsystem.OrderStatus orderStatusId="OS_2" orderId="ORD_1001" statusEnumId="ORDER_APPROVED" statusDate="2024-06-01 10:15:00"/>
+    
+    <ordermgmtsystem.OrderStatus orderStatusId="OS_3" orderId="ORD_1002" statusEnumId="ORDER_CREATED" statusDate="2024-06-15 14:30:00"/>
+    <ordermgmtsystem.OrderStatus orderStatusId="OS_4" orderId="ORD_1002" statusEnumId="ORDER_COMPLETED" statusDate="2024-06-16 09:00:00"/>
+
+    <!-- Order Adjustments -->
+    <ordermgmtsystem.OrderAdjustment orderAdjustmentId="ADJ_1" orderId="ORD_1001" orderItemSeqId="01" adjustmentTypeEnumId="DISCOUNT" amount="-1.00" description="Apple Promo Discount"/>
+    <ordermgmtsystem.OrderAdjustment orderAdjustmentId="ADJ_2" orderId="ORD_1002" orderItemSeqId="01" adjustmentTypeEnumId="SHIPPING_FEE" amount="15.00" description="Express Shipping"/>
+
+    <!-- Order Payments -->
+    <ordermgmtsystem.OrderPayment orderPaymentId="PAY_1" orderId="ORD_1001" paymentMethodEnumId="CREDIT_CARD" amount="12.00" paymentDate="2024-06-01 10:10:00"/>
+    <ordermgmtsystem.OrderPayment orderPaymentId="PAY_2" orderId="ORD_1002" paymentMethodEnumId="PAYPAL" amount="1039.00" paymentDate="2024-06-15 14:35:00"/>
+</entity-facade-xml>

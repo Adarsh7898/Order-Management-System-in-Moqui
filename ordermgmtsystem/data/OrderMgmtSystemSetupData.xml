@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entity-facade-xml type="seed-initial">
+    <moqui.security.ArtifactGroup artifactGroupId="OMS_APP" description="Order Management System App"/>
+    <moqui.security.ArtifactGroupMember artifactGroupId="OMS_APP" artifactName="component://ordermgmtsystem/screen/OrderMgmtSystem.xml" artifactTypeEnumId="AT_XML_SCREEN" inheritAuthz="Y"/>
+    <moqui.security.ArtifactAuthz artifactAuthzId="OMS_ALL" userGroupId="ALL_USERS" artifactGroupId="OMS_APP" authzTypeEnumId="AUTHZT_ALWAYS" authzActionEnumId="AUTHZA_ALL"/>
+</entity-facade-xml>

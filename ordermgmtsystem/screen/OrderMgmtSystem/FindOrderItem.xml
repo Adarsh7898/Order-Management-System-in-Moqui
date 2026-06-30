@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/xml-screen-3.xsd">
+    <transition name="createOrderItem">
+        <service-call name="create#ordermgmtsystem.OrderItem"/>
+        <default-response url="."/>
+    </transition>
+    <actions>
+        <entity-find entity-name="ordermgmtsystem.OrderItem" list="itemList">
+            <search-form-inputs/>
+        </entity-find>
+    </actions>
+    <widgets>
+        <container-dialog id="CreateOrderItemDialog" button-text="Create Item">
+            <form-single name="CreateOrderItem" transition="createOrderItem">
+                <auto-fields-entity entity-name="ordermgmtsystem.OrderItem" field-type="edit"/>
+                <field name="submitButton"><default-field title="Create"><submit/></default-field></field>
+            </form-single>
+        </container-dialog>
+
+        <form-list name="ListOrderItems" list="itemList" header-dialog="true" skip-form="true">
+            <auto-fields-entity entity-name="ordermgmtsystem.OrderItem" field-type="find-display"/>
+        </form-list>
+    </widgets>
+</screen>

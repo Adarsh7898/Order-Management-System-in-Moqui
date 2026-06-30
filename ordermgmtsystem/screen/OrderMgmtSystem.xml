@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/xml-screen-3.xsd"
+        require-authentication="false">
+    <subscreens default-item="FindOrder">
+        <subscreens-item name="FindOrder" location="component://ordermgmtsystem/screen/OrderMgmtSystem/FindOrder.xml" menu-title="Orders"/>
+        <subscreens-item name="FindOrderItem" location="component://ordermgmtsystem/screen/OrderMgmtSystem/FindOrderItem.xml" menu-title="Items"/>
+        <subscreens-item name="FindOrderContactMech" location="component://ordermgmtsystem/screen/OrderMgmtSystem/FindOrderContactMech.xml" menu-title="Contact Mechs"/>
+        <subscreens-item name="FindOrderStatus" location="component://ordermgmtsystem/screen/OrderMgmtSystem/FindOrderStatus.xml" menu-title="Statuses"/>
+        <subscreens-item name="FindOrderAdjustment" location="component://ordermgmtsystem/screen/OrderMgmtSystem/FindOrderAdjustment.xml" menu-title="Adjustments"/>
+        <subscreens-item name="FindOrderPayment" location="component://ordermgmtsystem/screen/OrderMgmtSystem/FindOrderPayment.xml" menu-title="Payments"/>
+    </subscreens>
+    <widgets>
+        <label type="h1" text="Order Management System"/>
+        <subscreens-active/>
+    </widgets>
+</screen>

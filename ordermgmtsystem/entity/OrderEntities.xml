@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entities xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/entity-definition-3.xsd">
+
+    <entity entity-name="OrderHeader" package="ordermgmtsystem">
+        <field name="orderId" type="id" is-pk="true"/>
+        <field name="orderName" type="text-medium"/>
+        <field name="orderDate" type="date-time"/>
+        <field name="entryDate" type="date-time"/>
+        <field name="statusId" type="id"/>
+        <field name="currencyUomId" type="id"/>
+    </entity>
+
+    <entity entity-name="OrderItem" package="ordermgmtsystem">
+        <field name="orderId" type="id" is-pk="true"/>
+        <field name="orderItemSeqId" type="id" is-pk="true"/>
+        <field name="productId" type="id"/>
+        <field name="quantity" type="number-decimal"/>
+        <field name="unitAmount" type="number-decimal"/>
+        <field name="itemDescription" type="text-medium"/>
+        <relationship type="one" related="ordermgmtsystem.OrderHeader"/>
+    </entity>
+
+    <entity entity-name="ContactMech" package="ordermgmtsystem">
+        <field name="contactMechId" type="id" is-pk="true"/>
+        <field name="infoString" type="text-long"/>
+        <field name="contactMechTypeEnumId" type="id"/>
+    </entity>
+
+    <entity entity-name="OrderContactMech" package="ordermgmtsystem">
+        <field name="orderId" type="id" is-pk="true"/>
+        <field name="contactMechPurposeEnumId" type="id" is-pk="true"/>
+        <field name="contactMechId" type="id" is-pk="true"/>
+        <relationship type="one" related="ordermgmtsystem.OrderHeader"/>
+        <relationship type="one" related="ordermgmtsystem.ContactMech"/>
+    </entity>
+
+    <entity entity-name="OrderStatus" package="ordermgmtsystem">
+        <field name="orderStatusId" type="id" is-pk="true"/>
+        <field name="orderId" type="id"/>
+        <field name="statusEnumId" type="id"/>
+        <field name="statusDate" type="date-time"/>
+        <relationship type="one" related="ordermgmtsystem.OrderHeader"/>
+    </entity>
+
+    <entity entity-name="OrderAdjustment" package="ordermgmtsystem">
+        <field name="orderAdjustmentId" type="id" is-pk="true"/>
+        <field name="orderId" type="id"/>
+        <field name="orderItemSeqId" type="id"/>
+        <field name="adjustmentTypeEnumId" type="id"/>
+        <field name="amount" type="number-decimal"/>
+        <field name="description" type="text-medium"/>
+        <relationship type="one" related="ordermgmtsystem.OrderHeader"/>
+        <relationship type="one" related="ordermgmtsystem.OrderItem">
+            <key-map field-name="orderId"/>
+            <key-map field-name="orderItemSeqId"/>
+        </relationship>
+    </entity>
+
+    <entity entity-name="OrderPayment" package="ordermgmtsystem">
+        <field name="orderPaymentId" type="id" is-pk="true"/>
+        <field name="orderId" type="id"/>
+        <field name="paymentMethodEnumId" type="id"/>
+        <field name="amount" type="number-decimal"/>
+        <field name="paymentDate" type="date-time"/>
+        <relationship type="one" related="ordermgmtsystem.OrderHeader"/>
+    </entity>
+
+</entities>
